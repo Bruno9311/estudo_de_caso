@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio de Diagnóstico Elétrico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Dificulta a seleção de texto pelo celular/mouse */
+        .prevent-select {
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+        
+        /* Animação do Toast (Aviso) */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast-enter { animation: slideUp 0.3s ease-out forwards; }
+        .toast-exit { animation: fadeOut 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Icon: Flash -->
+                <svg class="w-8 h-8 text-yellow-400" fill="currentColor" viewBox="0 0 256 256">
+                    <path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"></path>
+                </svg>
+                <h1 class="text-xl md:text-2xl font-bold tracking-tight">Portal de Consultoria Elétrica</h1>
+            </div>
+            <div class="text-sm font-medium bg-red-600 px-3 py-1 rounded-full animate-pulse">
+                Missão Ativa
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 w-full">
+        
+        <!-- Instructions Card -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8 border-l-4 border-blue-600">
+            <h2 class="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Instruções à Equipe
+            </h2>
+            <p class="text-gray-600 mb-2"><strong>1.</strong> Leiam atentamente os 5 relatórios de falha abaixo.</p>
+            <p class="text-gray-600 mb-2"><strong>2.</strong> Debatam: Qual destes cenários corresponde exatamente ao dispositivo de proteção que sua equipe ficou responsável?</p>
+            <p class="text-gray-600"><strong>3.</strong> Após decidirem, o representante deve ir até a mesa do professor para <strong>explicar tecnicamente o porquê da escolha</strong> e receber a autorização para iniciar o projeto manuscrito.</p>
+        </div>
+
+        <!-- Cases Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 prevent-select" id="cases-container">
+            
+            <!-- Case 1 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="bg-slate-800 px-6 py-3 border-b border-gray-200 flex justify-between items-center">
+                    <span class="text-yellow-400 font-bold text-sm tracking-wider uppercase">Relatório 01</span>
+                    <span class="text-xs text-gray-300">Urgência: Média</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">O Inimigo Silencioso na Fábrica de Cimento</h3>
+                    <div class="mb-4">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded font-medium">Setor: Ventilação Industrial</span>
+                    </div>
+                    <p class="text-gray-700 text-sm mb-3"><strong>O Cenário:</strong> Em uma cimenteira, um grande motor trifásico é responsável por tocar um exaustor que retira o pó do ambiente. Devido à natureza do local, as aletas de ventilação do motor e os rolamentos mecânicos do exaustor acumulam muita sujeira. Isso gera um "peso" extra no eixo.</p>
+                    <p class="text-gray-700 text-sm mb-4"><strong>O Problema:</strong> O motor não está em curto-circuito. Porém, pelo esforço extra, passou a puxar 20% a mais de corrente do que o indicado na placa. Essa corrente não desarma o disjuntor principal, mas está fazendo o verniz do enrolamento "assar" lentamente.</p>
+                    <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                        <p class="text-red-800 text-sm font-semibold">Missão:</p>
+                        <p class="text-red-700 text-sm mt-1">Qual dispositivo deve ser instalado junto ao contator para monitorar esse aquecimento lento e contínuo, desarmando o comando antes que o motor queime?</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Case 2 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="bg-slate-800 px-6 py-3 border-b border-gray-200 flex justify-between items-center">
+                    <span class="text-yellow-400 font-bold text-sm tracking-wider uppercase">Relatório 02</span>
+                    <span class="text-xs text-gray-300">Urgência: Alta</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">A Bomba d'Água e a Tempestade</h3>
+                    <div class="mb-4">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded font-medium">Setor: Saneamento / Captação</span>
+                    </div>
+                    <p class="text-gray-700 text-sm mb-3"><strong>O Cenário:</strong> Uma estação utiliza um motor trifásico de 15 CV. Durante uma forte tempestade, um galho caiu sobre a rede da concessionária de energia, rompendo apenas um dos cabos (uma das fases), deixando os outros dois intactos e energizados.</p>
+                    <p class="text-gray-700 text-sm mb-4"><strong>O Problema:</strong> Como o contator já estava atracado, o motor continuou recebendo energia, operando de forma "bifásica". Sem o torque rotativo ideal, ele começou a vibrar ("roncar"), a corrente disparou nas duas fases restantes e o motor queimou.</p>
+                    <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                        <p class="text-red-800 text-sm font-semibold">Missão:</p>
+                        <p class="text-red-700 text-sm mt-1">Qual dispositivo eletrônico faltou no painel para perceber imediatamente essa anomalia externa na rede e desligar o comando no exato segundo do rompimento?</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Case 3 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="bg-slate-800 px-6 py-3 border-b border-gray-200 flex justify-between items-center">
+                    <span class="text-yellow-400 font-bold text-sm tracking-wider uppercase">Relatório 03</span>
+                    <span class="text-xs text-gray-300">Urgência: Projeto Novo</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">O Desafio do Painel Compacto</h3>
+                    <div class="mb-4">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded font-medium">Setor: Linha de Produção / Esteiras</span>
+                    </div>
+                    <p class="text-gray-700 text-sm mb-3"><strong>O Cenário:</strong> Uma engenharia precisa montar um novo quadro de comando para 10 motores pequenos. O cliente impôs uma restrição rigorosa: o painel físico precisa ser extremamente pequeno para caber em um espaço reduzido na parede.</p>
+                    <p class="text-gray-700 text-sm mb-4"><strong>O Problema:</strong> No modelo tradicional, usar fusíveis + contator + relé térmico para cada um dos 10 motores ocuparia um espaço gigantesco no trilho DIN e exigiria muita fiação, inviabilizando o projeto.</p>
+                    <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                        <p class="text-red-800 text-sm font-semibold">Missão:</p>
+                        <p class="text-red-700 text-sm mt-1">Qual componente vocês devem especificar para economizar espaço? O desafio é encontrar um dispositivo único que integre proteção de curto-circuito, sobrecarga e seccionamento manual.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Case 4 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="bg-slate-800 px-6 py-3 border-b border-gray-200 flex justify-between items-center">
+                    <span class="text-yellow-400 font-bold text-sm tracking-wider uppercase">Relatório 04</span>
+                    <span class="text-xs text-gray-300">Urgência: Alta (Máquina Parada)</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">O Choque de Partida no Britador</h3>
+                    <div class="mb-4">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded font-medium">Setor: Mineração</span>
+                    </div>
+                    <p class="text-gray-700 text-sm mb-3"><strong>O Cenário:</strong> Um novo motor de alto rendimento foi instalado. A relação Ip/In na placa é de 8 vezes a corrente nominal. No instante em que é ligado, a corrente dá um pico absurdo por vários segundos devido à inércia mecânica pesada das pedras.</p>
+                    <p class="text-gray-700 text-sm mb-4"><strong>O Problema:</strong> O eletricista instalou um dispositivo comum (Curva rápida). Toda vez que o operador aperta "Liga", o pico normal de partida é interpretado como curto-circuito, e o sistema desarma imediatamente.</p>
+                    <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                        <p class="text-red-800 text-sm font-semibold">Missão:</p>
+                        <p class="text-red-700 text-sm mt-1">Sabendo que não há curto-circuito real, qual característica de curva ou modelo de dispositivo de proteção precisa ser especificado para "suportar" esse pico prolongado?</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Case 5 -->
+            <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 lg:col-span-2 max-w-2xl mx-auto w-full">
+                <div class="bg-slate-800 px-6 py-3 border-b border-gray-200 flex justify-between items-center">
+                    <span class="text-yellow-400 font-bold text-sm tracking-wider uppercase">Relatório 05</span>
+                    <span class="text-xs text-gray-300">Urgência: Crítica (Risco de Incêndio)</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">A Fúria do Transformador (QGBT)</h3>
+                    <div class="mb-4">
+                        <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded font-medium">Setor: Siderurgia / Subestação</span>
+                    </div>
+                    <p class="text-gray-700 text-sm mb-3"><strong>O Cenário:</strong> Uma indústria possui um painel principal (QGBT) a apenas 3 metros de um gigantesco transformador de 1000 kVA. O nível de curto-circuito presumido (Icc) nesse ponto da instalação ultrapassa os 50.000 Amperes (50kA).</p>
+                    <p class="text-gray-700 text-sm mb-4"><strong>O Problema:</strong> Em caso de curto-circuito franco, a energia liberada será explosiva. Disjuntores comuns de baixa qualidade derreteriam e colariam os contatos antes de conseguir interromper o arco voltaico, destruindo o painel inteiro.</p>
+                    <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                        <p class="text-red-800 text-sm font-semibold">Missão:</p>
+                        <p class="text-red-700 text-sm mt-1">Para essa proteção de retaguarda, onde a capacidade de ruptura precisa ser extrema e ultra-segura, qual é a família de dispositivos clássicos (geralmente de cerâmica/esteatita com areia de quartzo interna) exigida?</p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-gray-400 py-6 text-center text-sm">
+        <p>Disciplina de Manutenção e Instalação Elétrica Industrial</p>
+        <p class="mt-1">Boa sorte na análise técnica, Consultores!</p>
+    </footer>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // Sistema Anti-cópia para incentivar o raciocínio
+        const container = document.getElementById('cases-container');
+        
+        function showToast(message) {
+            const toastContainer = document.getElementById('toast-container');
+            
+            // Criar o elemento do toast
+            const toast = document.createElement('div');
+            toast.className = 'bg-red-600 text-white px-6 py-3 rounded-lg shadow-xl font-medium flex items-center gap-2 toast-enter pointer-events-auto';
+            toast.innerHTML = `
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                ${message}
+            `;
+            
+            toastContainer.appendChild(toast);
+
+            // Remover após 3.5 segundos
+            setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-exit');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500); // tempo da animação de saída
+            }, 3500);
+        }
+
+        // Bloqueia evento de copiar e mostra o aviso
+        container.addEventListener('copy', (e) => {
+            e.preventDefault();
+            showToast("Ação bloqueada! Leia, debata com a equipe e use seu conhecimento técnico.");
+        });
+
+        // Previne o menu de contexto (botão direito) apenas nos casos para evitar inspeção fácil
+        container.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            showToast("Menu bloqueado. Foco no diagnóstico visual!");
+        });
+    </script>
+</body>
+</html>
